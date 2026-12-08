@@ -13,7 +13,7 @@
 
   <div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-8 md:grid-cols-[220px_1fr]">
     <aside class="flex flex-col gap-6">
-      @for (cat of ['Atoms', 'Molecules']; track cat) {
+      @for (cat of ['Atoms', 'Molecules', 'Sistemas']; track cat) {
         <div>
           <h4 class="mb-2 px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             {{ cat }}
@@ -147,6 +147,54 @@
           }
           @case ('toast') {
             <ucam-button (clicked)="triggerToast()">Disparar Toast</ucam-button>
+          }
+          @case ('sistema-academico') {
+            <div class="flex flex-col gap-4">
+              <ucam-alert tone="info" title="Período de Matrícula Aberto">
+                Confira suas disciplinas abaixo e confirme a grade até sexta-feira.
+              </ucam-alert>
+              <div class="grid gap-4 md:grid-cols-3">
+                <ucam-stat label="CR Geral" value="8,7" meta="+0,3 no último período" tone="success" />
+                <ucam-stat label="Disciplinas" value="6" meta="Semestre 2026.2" />
+                <ucam-stat label="Frequência" value="94%" tone="success" />
+              </div>
+              <ucam-table [striped]="true">
+                <thead class="border-b border-border bg-muted/50 text-left">
+                  <tr>
+                    <th>Código</th>
+                    <th>Disciplina</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-border">
+                    <td>ADS101</td>
+                    <td>Algoritmos e Programação</td>
+                    <td><ucam-badge tone="success" size="sm">Matriculado</ucam-badge></td>
+                  </tr>
+                  <tr>
+                    <td>ADS204</td>
+                    <td>Engenharia de Software</td>
+                    <td><ucam-badge tone="info" size="sm">Em análise</ucam-badge></td>
+                  </tr>
+                </tbody>
+              </ucam-table>
+            </div>
+          }
+          @case ('sistema-vestibular') {
+            <ucam-card titulo="Vestibular Online 2026" apoio="Confirmação de inscrição do candidato">
+              <div class="flex flex-col gap-4">
+                <ucam-description-list [items]="descriptionItems" [columns]="2" />
+                <div class="flex flex-col gap-2">
+                  <ucam-checkbox [(checked)]="checkboxDemo" label="Confirmo a veracidade das informações" />
+                  <ucam-switch [(checked)]="switchDemo" label="Necessito de atendimento especializado" />
+                </div>
+                <div class="flex justify-end gap-2">
+                  <ucam-button variant="outline">Voltar</ucam-button>
+                  <ucam-button (clicked)="triggerToast()">Confirmar Inscrição</ucam-button>
+                </div>
+              </div>
+            </ucam-card>
           }
         }
       </section>

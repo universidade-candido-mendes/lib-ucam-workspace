@@ -23,7 +23,7 @@ import {
 interface DocItem {
   id: string;
   name: string;
-  category: 'Atoms' | 'Molecules';
+  category: 'Atoms' | 'Molecules' | 'Sistemas';
   description: string;
   code: string;
 }
@@ -158,6 +158,20 @@ export class App {
       category: 'Molecules',
       description: 'Notificações flutuantes disparadas via ToastService.',
       code: `toastService.show({ title: 'Salvo!', description: 'Dados atualizados.', tone: 'success' });`,
+    },
+    {
+      id: 'sistema-academico',
+      name: 'Portal Acadêmico',
+      category: 'Sistemas',
+      description: 'Exemplo de dashboard acadêmico UCAM combinando Stat, Alert, Table e Badge.',
+      code: `<div class="grid gap-4 md:grid-cols-3">\n  <ucam-stat label="CR Geral" value="8,7" tone="success" />\n  <ucam-stat label="Disciplinas" value="6" meta="Semestre 2026.2" />\n  <ucam-stat label="Frequência" value="94%" tone="success" />\n</div>`,
+    },
+    {
+      id: 'sistema-vestibular',
+      name: 'Vestibular Online',
+      category: 'Sistemas',
+      description: 'Fluxo de inscrição inspirado no app vestibular-online do ucamds.',
+      code: `<ucam-card titulo="Inscrição Vestibular 2026" apoio="Confira seus dados antes de confirmar">\n  <ucam-description-list [items]="candidatoItems" [columns]="2" />\n  <ucam-checkbox [(checked)]="aceito" label="Confirmo a veracidade dos dados" />\n</ucam-card>`,
     },
   ];
 
