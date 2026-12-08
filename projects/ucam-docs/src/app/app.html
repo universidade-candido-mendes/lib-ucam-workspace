@@ -13,7 +13,7 @@
 
   <div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-8 md:grid-cols-[220px_1fr]">
     <aside class="flex flex-col gap-6">
-      @for (cat of ['Atoms', 'Molecules', 'Sistemas']; track cat) {
+      @for (cat of ['Atoms', 'Molecules', 'Estruturais', 'Sistemas']; track cat) {
         <div>
           <h4 class="mb-2 px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             {{ cat }}
@@ -167,6 +167,26 @@
           }
           @case ('toast') {
             <ucam-button (clicked)="triggerToast()">Disparar Toast</ucam-button>
+          }
+          @case ('navbar') {
+            <ucam-alert tone="info" title="Componente Estrutural">
+              O <code>ucam-navbar</code> consome <code>UcamDesignSystemService</code> e exibe o perfil e o botão de menu.
+            </ucam-alert>
+          }
+          @case ('profile') {
+            <ucam-alert tone="info" title="Componente Estrutural">
+              O <code>ucam-profile</code> recebe <code>[userprofile]</code> e emite eventos de troca de unidade e saída.
+            </ucam-alert>
+          }
+          @case ('sidemenu') {
+            <ucam-alert tone="info" title="Componente Estrutural">
+              O <code>ucam-sidemenu</code> renderiza as rotas configuradas no <code>UcamDesignSystemService</code>.
+            </ucam-alert>
+          }
+          @case ('page') {
+            <ucam-alert tone="info" title="Template de Página">
+              O <code>ucam-page</code> combina <code>ucam-navbar</code> e <code>ucam-sidemenu</code> ao redor do conteúdo principal.
+            </ucam-alert>
           }
           @case ('sistema-academico') {
             <div class="flex flex-col gap-4">

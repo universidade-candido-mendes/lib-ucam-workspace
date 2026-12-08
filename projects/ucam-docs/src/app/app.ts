@@ -28,7 +28,7 @@ import {
 interface DocItem {
   id: string;
   name: string;
-  category: 'Atoms' | 'Molecules' | 'Sistemas';
+  category: 'Atoms' | 'Molecules' | 'Estruturais' | 'Sistemas';
   description: string;
   code: string;
 }
@@ -195,6 +195,34 @@ export class App {
       category: 'Molecules',
       description: 'Notificações flutuantes disparadas via ToastService.',
       code: `toastService.show({ title: 'Salvo!', description: 'Dados atualizados.', tone: 'success' });`,
+    },
+    {
+      id: 'navbar',
+      name: 'Navbar',
+      category: 'Estruturais',
+      description: 'Barra superior institucional com integração ao perfil do usuário e menu.',
+      code: `<ucam-navbar />`,
+    },
+    {
+      id: 'profile',
+      name: 'Profile',
+      category: 'Estruturais',
+      description: 'Menu de perfil do usuário com troca de unidade e saída.',
+      code: `<ucam-profile [userprofile]="user" />`,
+    },
+    {
+      id: 'sidemenu',
+      name: 'Sidemenu',
+      category: 'Estruturais',
+      description: 'Menu lateral de navegação configurado via UcamDesignSystemService.',
+      code: `<ucam-sidemenu />`,
+    },
+    {
+      id: 'page',
+      name: 'Page',
+      category: 'Estruturais',
+      description: 'Template completo de página combinando Navbar, Sidemenu e conteúdo.',
+      code: `<ucam-page>\n  <router-outlet />\n</ucam-page>`,
     },
     {
       id: 'sistema-academico',
