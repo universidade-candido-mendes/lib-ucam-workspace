@@ -116,6 +116,26 @@
           @case ('tooltip') {
             <ucam-button ucamTooltip="Dica exibida ao passar o mouse">Passe o mouse</ucam-button>
           }
+          @case ('input') {
+            <div class="max-w-sm">
+              <ucam-input label="Matrícula" placeholder="Digite sua matrícula" />
+            </div>
+          }
+          @case ('select') {
+            <div class="max-w-sm">
+              <ucam-select label="Curso" [options]="selectOptions" [search]="true" />
+            </div>
+          }
+          @case ('multiselect') {
+            <div class="max-w-sm">
+              <ucam-multiselect type="multiselect" [options]="selectOptions" />
+            </div>
+          }
+          @case ('calendar') {
+            <div class="max-w-xs">
+              <ucam-calendar />
+            </div>
+          }
           @case ('tabs') {
             <ucam-tabs [(activeTab)]="activeTab">
               <ucam-tab id="visao" label="Visão Geral" [active]="activeTab() === 'visao'">

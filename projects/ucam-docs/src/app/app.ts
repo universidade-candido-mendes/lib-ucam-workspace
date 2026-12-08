@@ -5,10 +5,12 @@ import {
   AlertComponent,
   BadgeComponent,
   ButtonComponent,
+  CalendarComponent,
   CardComponent,
   CheckboxComponent,
   DescriptionListComponent,
   DialogComponent,
+  MultiSelectComponent,
   StatComponent,
   SwitchComponent,
   TabComponent,
@@ -17,6 +19,9 @@ import {
   ToasterComponent,
   ToastService,
   TooltipDirective,
+  UcamInputComponent,
+  UcamOption,
+  UcamSelectComponent,
   type UcamDescriptionItem,
 } from '../../../ucam-design-system/src/public-api';
 
@@ -47,6 +52,10 @@ interface DocItem {
     AccordionItemComponent,
     DialogComponent,
     ToasterComponent,
+    UcamInputComponent,
+    UcamSelectComponent,
+    MultiSelectComponent,
+    CalendarComponent,
   ],
   templateUrl: './app.html',
 })
@@ -132,6 +141,34 @@ export class App {
       code: `<ucam-button ucamTooltip="Salvar alterações">Salvar</ucam-button>`,
     },
     {
+      id: 'input',
+      name: 'Input',
+      category: 'Atoms',
+      description: 'Campo de texto com suporte a label, máscara, datalist e Reactive Forms.',
+      code: `<ucam-input label="Matrícula" placeholder="Digite sua matrícula" />`,
+    },
+    {
+      id: 'select',
+      name: 'Select',
+      category: 'Atoms',
+      description: 'Seletor com busca, overlay CDK e virtual scroll.',
+      code: `<ucam-select label="Curso" [options]="options" [search]="true" />`,
+    },
+    {
+      id: 'multiselect',
+      name: 'MultiSelect',
+      category: 'Atoms',
+      description: 'Seleção múltipla com pesquisa e marcar todos.',
+      code: `<ucam-multiselect type="multiselect" [options]="options" />`,
+    },
+    {
+      id: 'calendar',
+      name: 'Calendar',
+      category: 'Atoms',
+      description: 'Seletor de data com navegação por dia, mês e período.',
+      code: `<ucam-calendar />`,
+    },
+    {
       id: 'tabs',
       name: 'Tabs',
       category: 'Molecules',
@@ -179,6 +216,12 @@ export class App {
     { label: 'Instituição', value: 'Universidade Candido Mendes' },
     { label: 'Arquitetura', value: 'Standalone + Signals + CVA' },
     { label: 'Estilização', value: 'Tailwind CSS v4 + Tokens CSS', wide: true },
+  ];
+
+  readonly selectOptions: UcamOption[] = [
+    new UcamOption({ id: 1, label: 'Análise e Desenvolvimento de Sistemas', value: 'ads', valid: true }),
+    new UcamOption({ id: 2, label: 'Direito', value: 'dir', valid: true }),
+    new UcamOption({ id: 3, label: 'Administração', value: 'adm', valid: true }),
   ];
 
   readonly activeDoc = computed(
