@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+@source "../components";
+@source "../../../../ucam-docs/src";
+
 @custom-variant dark (&:is(.dark *));
 
 :root {
