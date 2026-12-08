@@ -28,7 +28,7 @@ import {
 interface DocItem {
   id: string;
   name: string;
-  category: 'Atoms' | 'Molecules' | 'Estruturais' | 'Sistemas';
+  category: 'Fundamentos' | 'Atoms' | 'Molecules' | 'Estruturais' | 'Sistemas';
   description: string;
   code: string;
 }
@@ -70,6 +70,20 @@ export class App {
   private readonly toastService = inject(ToastService);
 
   readonly docs: DocItem[] = [
+    {
+      id: 'cores-tokens',
+      name: 'Cores & Tokens',
+      category: 'Fundamentos',
+      description: 'Paleta semântica em OKLCH com suporte automático a tema claro e escuro.',
+      code: `bg-primary text-primary-foreground\nbg-secondary text-secondary-foreground\nbg-destructive text-destructive-foreground\nbg-card text-card-foreground border-border`,
+    },
+    {
+      id: 'tipografia-raios',
+      name: 'Tipografia & Raios',
+      category: 'Fundamentos',
+      description: 'Hierarquia tipográfica e escala de arredondamento baseada em --radius (0.625rem).',
+      code: `rounded-sm | rounded-md | rounded-lg | rounded-xl`,
+    },
     {
       id: 'button',
       name: 'Button',
