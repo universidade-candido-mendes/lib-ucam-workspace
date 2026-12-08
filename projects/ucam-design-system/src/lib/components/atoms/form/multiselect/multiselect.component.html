@@ -1,12 +1,30 @@
-<div class="ucam-multiselect-wrapper" [class.enabled]="!__disabled" [class.disabled]="__disabled">
-  <button type="button" class="ucam-select-input" [class.is-open]="__open" (click)="__toggleOpen($event)" cdkOverlayOrigin #trigger="cdkOverlayOrigin">
-    <span>{{ __label() }}</span>
+<div [class]="wrapperClasses()" [class.opacity-50]="__disabled">
+  <button
+    type="button"
+    [class]="triggerClasses()"
+    [disabled]="__disabled"
+    (click)="__toggleOpen($event)"
+    cdkOverlayOrigin
+    #trigger="cdkOverlayOrigin"
+  >
+    <span class="truncate">{{ __label() }}</span>
     @if (icon()) {
-      <i class="select-ucam-font-icon {{icon_type()}} {{icon()}} {{icon_class()}}"></i>
-    }
-    @if (!icon()) {
-      <svg class="select-ucam-icon" aria-label="arrow down" data-testid="arrowDown" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
-        <path fill-rule="evenodd" clip-rule="evenodd" d="M7.231 9.24a.77.77 0 0 1 1.117 0L12 13.025l3.652-3.785a.77.77 0 0 1 1.117 0 .84.84 0 0 1 0 1.157l-4.21 4.363a.77.77 0 0 1-1.117 0l-4.21-4.363a.84.84 0 0 1 0-1.157Z"></path>
+      <i class="ml-2 text-muted-foreground {{ icon_type() }} {{ icon() }} {{ icon_class() }}"></i>
+    } @else {
+      <svg
+        class="ml-2 size-4 shrink-0 text-muted-foreground transition-transform"
+        [class.rotate-180]="__open"
+        aria-hidden="true"
+        data-testid="arrowDown"
+        viewBox="0 0 24 24"
+        fill="none"
+      >
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M7.231 9.24a.77.77 0 0 1 1.117 0L12 13.025l3.652-3.785a.77.77 0 0 1 1.117 0 .84.84 0 0 1 0 1.157l-4.21 4.363a.77.77 0 0 1-1.117 0l-4.21-4.363a.84.84 0 0 1 0-1.157Z"
+          fill="currentColor"
+        />
       </svg>
     }
   </button>
@@ -20,23 +38,53 @@
     (backdropClick)="__setClose()"
     [cdkConnectedOverlayWidth]="trigger.elementRef.nativeElement.offsetWidth"
   >
-    <div class="ucam-select-options-wrapper">
+    <div class="mt-1 w-full rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md">
       @if (type() === 'multiselect') {
-        <form [formGroup]="__form" class="ucam-select-form">
-          <div width="32">
-            <span class="ucam-select-options-all" [ngClass]="{'checked': __isAllActive(), 'some': __isSomeActive()}" (click)="__toggleAll()"></span>
-          </div>
-          <input class="ucam-select-options-input" placeholder="Pesquisar" type="search" formControlName="search" (search)="__filterInputValue()" (blur)="__filterInputValue()" (input)="__filterInputValue()">
+        <form [formGroup]="__form" class="mb-1 flex items-center gap-2 border-b border-border px-2 py-1.5">
+          <button
+            type="button"
+            class="flex size-4 shrink-0 items-center justify-center rounded border border-input text-xs cursor-pointer"
+            [class.bg-primary]="__isAllActive()"
+            [class.text-primary-foreground]="__isAllActive()"
+            [class.bg-accent]="__isSomeActive() && !__isAllActive()"
+            (click)="__toggleAll()"
+            aria-label="Selecionar todos"
+          >
+            @if (__isAllActive()) { ✓ } @else if (__isSomeActive()) { – }
+          </button>
+          <input
+            class="h-7 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+            placeholder="Pesquisar"
+            type="search"
+            formControlName="search"
+            (search)="__filterInputValue()"
+            (blur)="__filterInputValue()"
+            (input)="__filterInputValue()"
+          />
         </form>
       }
-      <div class="ucam-select-option-list">
+      <div class="max-h-60 overflow-y-auto">
         @for (option of __filteredValues(); track option) {
-          <div class="ucam-select-option" [title]="option.label" [class.valid]="option.valid" [class.active]="__isActive(option)" (click)="option.valid && __selectOption(option)">
-            <input [type]=" type() === 'select' ? 'radio' : 'checkbox'" [name]="id()" [value]="option.value" class="ucam-select-option-check" [checked]="__isActive(option)">
-            <span class="ucam-select-option-label"> {{ option.label }} </span> <br>
-            @if (option.description) {
-              <span class="ucam-select-option-description"> {{ option.description }} </span>
-            }
+          <div
+            class="flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none hover:bg-accent hover:text-accent-foreground"
+            [title]="option.label"
+            [class.bg-accent]="__isActive(option)"
+            [class.opacity-50]="!option.valid"
+            (click)="option.valid && __selectOption(option)"
+          >
+            <input
+              [type]="type() === 'select' ? 'radio' : 'checkbox'"
+              [name]="id()"
+              [value]="option.value"
+              class="size-3.5 accent-primary"
+              [checked]="__isActive(option)"
+            />
+            <div class="flex flex-col">
+              <span>{{ option.label }}</span>
+              @if (option.description) {
+                <span class="text-xs text-muted-foreground">{{ option.description }}</span>
+              }
+            </div>
           </div>
         }
       </div>

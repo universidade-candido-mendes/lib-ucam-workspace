@@ -1,0 +1,169 @@
+{
+  "name": "ucam-design-system",
+  "baseUrl": "projects/ucam-design-system/src/lib",
+  "utils": [
+    "utils/merge-classes.ts"
+  ],
+  "styles": [
+    "styles/ucam.css"
+  ],
+  "components": {
+    "button": {
+      "type": "atom",
+      "files": [
+        "components/atoms/button/button.component.ts",
+        "components/atoms/button/button.variants.ts"
+      ]
+    },
+    "alert": {
+      "type": "atom",
+      "files": [
+        "components/atoms/alert/alert.component.ts",
+        "components/atoms/alert/alert.variants.ts"
+      ]
+    },
+    "badge": {
+      "type": "atom",
+      "files": [
+        "components/atoms/badge/badge.component.ts",
+        "components/atoms/badge/badge.variants.ts"
+      ]
+    },
+    "input": {
+      "type": "atom",
+      "files": [
+        "components/atoms/form/input/input.component.ts",
+        "components/atoms/form/input/input.component.html",
+        "components/atoms/form/input/input.variants.ts"
+      ]
+    },
+    "select": {
+      "type": "atom",
+      "files": [
+        "components/atoms/form/select/select.component.ts",
+        "components/atoms/form/select/select.component.html",
+        "components/atoms/form/select/select.variants.ts"
+      ]
+    },
+    "multiselect": {
+      "type": "atom",
+      "files": [
+        "components/atoms/form/multiselect/multiselect.component.ts",
+        "components/atoms/form/multiselect/multiselect.component.html",
+        "components/atoms/form/multiselect/multiselect.variants.ts"
+      ]
+    },
+    "calendar": {
+      "type": "atom",
+      "files": [
+        "components/atoms/form/calendar/calendar.component.ts",
+        "components/atoms/form/calendar/calendar.component.html",
+        "components/atoms/form/calendar/calendar.component.scss",
+        "components/atoms/form/calendar/calendar.variants.ts"
+      ]
+    },
+    "card": {
+      "type": "molecule",
+      "files": [
+        "components/molecules/card/card.component.ts",
+        "components/molecules/card/card.variants.ts"
+      ]
+    },
+    "stat": {
+      "type": "molecule",
+      "files": [
+        "components/molecules/stat/stat.component.ts",
+        "components/molecules/stat/stat.variants.ts"
+      ]
+    },
+    "description-list": {
+      "type": "molecule",
+      "files": [
+        "components/molecules/description-list/description-list.component.ts",
+        "components/molecules/description-list/description-list.variants.ts"
+      ]
+    },
+    "table": {
+      "type": "molecule",
+      "files": [
+        "components/molecules/table/table.component.ts",
+        "components/molecules/table/table.variants.ts"
+      ]
+    },
+    "navbar": {
+      "type": "organism",
+      "files": [
+        "components/organisms/navbar/navbar.component.ts",
+        "components/organisms/navbar/navbar.component.html",
+        "components/organisms/navbar/navbar.component.scss"
+      ]
+    },
+    "profile": {
+      "type": "organism",
+      "files": [
+        "components/organisms/profile/profile.component.ts",
+        "components/organisms/profile/profile.component.html",
+        "components/organisms/profile/profile.component.scss"
+      ]
+    },
+    "sidemenu": {
+      "type": "organism",
+      "files": [
+        "components/organisms/sidemenu/sidemenu.component.ts",
+        "components/organisms/sidemenu/sidemenu.component.html",
+        "components/organisms/sidemenu/sidemenu.component.scss"
+      ]
+    },
+    "page": {
+      "type": "template",
+      "files": [
+        "components/templates/page/page.component.ts",
+        "components/templates/page/page.component.html",
+        "components/templates/page/page.component.scss"
+      ]
+    },
+    "checkbox": {
+      "type": "atom",
+      "files": [
+        "components/atoms/form/checkbox/checkbox.component.ts"
+      ]
+    },
+    "switch": {
+      "type": "atom",
+      "files": [
+        "components/atoms/form/switch/switch.component.ts"
+      ]
+    },
+    "tooltip": {
+      "type": "atom",
+      "files": [
+        "components/atoms/tooltip/tooltip.directive.ts"
+      ]
+    },
+    "tabs": {
+      "type": "molecule",
+      "files": [
+        "components/molecules/tabs/tabs.component.ts"
+      ]
+    },
+    "accordion": {
+      "type": "molecule",
+      "files": [
+        "components/molecules/accordion/accordion.component.ts"
+      ]
+    },
+    "dialog": {
+      "type": "molecule",
+      "files": [
+        "components/molecules/dialog/dialog.component.ts"
+      ]
+    },
+    "toast": {
+      "type": "molecule",
+      "files": [
+        "components/molecules/toast/toast.service.ts",
+        "components/molecules/toast/toast.component.ts"
+      ]
+    }
+  }
+}

@@ -2,6 +2,8 @@ import { OverlayModule } from '@angular/cdk/overlay';
 import { CommonModule } from "@angular/common";
 import { Component, forwardRef, ChangeDetectionStrategy, input, model, signal, computed, effect, ChangeDetectorRef } from "@angular/core";
 import { AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors, Validator } from "@angular/forms";
+import { mergeClasses } from "../../../../utils/merge-classes";
+import { calendarTriggerVariants } from "./calendar.variants";
 
 @Component({
     selector: 'ucam-calendar',
@@ -26,6 +28,10 @@ import { AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR
     ]
 })
 export class CalendarComponent implements Validator, ControlValueAccessor {
+  readonly className = input<string>('', { alias: 'class' });
+  protected readonly triggerClasses = computed(() =>
+    mergeClasses(calendarTriggerVariants(), this.className()),
+  );
 
   weekdays = [
     {  acronym: 'Dom', label: 'Domingo', letter: 'D' },

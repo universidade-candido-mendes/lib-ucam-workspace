@@ -1,4 +1,6 @@
-import { Component, ChangeDetectionStrategy, inject, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, computed, inject, input, signal } from '@angular/core';
+import { type ClassValue } from 'clsx';
+import { mergeClasses } from '../../../utils/merge-classes';
 import { UcamUserProfile } from '../../../ucam-design-system.model';
 import { UcamDesignSystemService } from '../../../ucam-design-system.service';
 import { UcamProfileComponent } from '../profile/profile.component';
@@ -14,6 +16,9 @@ import { UcamProfileComponent } from '../profile/profile.component';
 })
 export class NavbarComponent {
   private dsService = inject(UcamDesignSystemService);
+
+  readonly class = input<ClassValue>('');
+  protected readonly hostClasses = computed(() => mergeClasses('block w-full', this.class()));
 
   userprofile = signal<UcamUserProfile | undefined>(undefined);
 

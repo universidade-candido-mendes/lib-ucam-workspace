@@ -31,12 +31,12 @@
     span,
     label,
     input[type="text"] {
-      color: var(--ucam-color-error);
+      color: var(--ucam-color-status-danger);
     }
 
     input {
       &[type="text"] {
-        border-color: var(--ucam-color-error);
+        border-color: var(--ucam-color-status-danger);
       }
     }
   }
@@ -60,7 +60,7 @@
       padding-top: 5px;
       box-shadow: var(--ucam-shadow-md);
       border-radius: var(--ucam-radius-sm);
-      background: var(--ucam-color-surface);
+      background: var(--ucam-color-surface-default);
       z-index: 2;
     }
 
@@ -69,7 +69,7 @@
       height: 100%;
       width: 100%;
       border-radius: var(--ucam-radius-sm);
-      background: var(--ucam-color-surface);
+      background: var(--ucam-color-surface-default);
 
       ::ng-deep .cdk-virtual-scroll-content-wrapper {
         box-sizing: border-box;
@@ -78,7 +78,7 @@
         top: 5px;
 
         @include ucam-typography-base;
-        color: var(--ucam-color-text-muted);
+        color: var(--ucam-color-ink-muted);
 
         .option {
           padding: 8px;
@@ -106,14 +106,14 @@
           &.valid:hover,
           &.active {
             .option-label {
-              color: var(--ucam-color-primary);
+              color: var(--ucam-color-brand-primary);
             }
 
             .option-description {
               color: var(--mat-app-on-primary, rgb(85, 85, 103));
             }
 
-            background-color: var(--ucam-color-hover);
+            background-color: var(--ucam-color-surface-hover);
             font-weight: bold;
           }
         }
@@ -138,7 +138,7 @@
 
       &::-webkit-scrollbar-thumb {
         border-radius: 16px;
-        background: var(--ucam-color-primary);
+        background: var(--ucam-color-brand-primary);
       }
 
       &::-webkit-scrollbar-thumb:hover {

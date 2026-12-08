@@ -1,12 +1,16 @@
 {
   "name": "lib-ucam-workspace",
   "version": "0.0.0",
+  "bin": {
+    "ucam": "./tools/ucam-cli.mjs"
+  },
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "ucam": "node tools/ucam-cli.mjs"
   },
   "private": true,
   "dependencies": {
@@ -20,7 +24,13 @@
     "@angular/platform-browser": "^22.1.2",
     "@angular/platform-browser-dynamic": "^22.1.2",
     "@angular/router": "^22.1.2",
+    "@ng-icons/core": "^36.2.0",
+    "@ng-icons/lucide": "^36.2.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "rxjs": "~7.8.0",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.1"
   },

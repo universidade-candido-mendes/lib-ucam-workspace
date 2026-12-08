@@ -1,23 +1,35 @@
-import { Component, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, computed, input } from '@angular/core';
+import { type ClassValue } from 'clsx';
+
+import { mergeClasses } from '../../../utils/merge-classes';
+import { statVariants, type StatVariants } from './stat.variants';
 
 @Component({
   selector: 'ucam-stat',
   imports: [],
   template: `
-    <div class="ucam-stat" [class]="tone() !== 'default' ? 'ucam-stat--' + tone() : ''">
-      <span class="ucam-stat__label">{{ label() }}</span>
-      <span class="ucam-stat__value">{{ value() }}</span>
+    <div
+      [class]="classes()"
+      role="group"
+      [attr.aria-label]="label() + ': ' + value()"
+    >
+      <span class="text-xs font-medium text-muted-foreground">{{ label() }}</span>
+      <span class="text-2xl font-bold tracking-tight">{{ value() }}</span>
       @if (meta()) {
-        <span class="ucam-stat__meta">{{ meta() }}</span>
+        <span class="text-xs text-muted-foreground">{{ meta() }}</span>
       }
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrl: './stat.component.scss'
 })
 export class StatComponent {
-  label = input.required<string>();
-  value = input.required<string>();
-  meta = input<string>();
-  tone = input<'default' | 'success' | 'warning' | 'danger'>('default');
+  readonly label = input.required<string>();
+  readonly value = input.required<string>();
+  readonly meta = input<string>();
+  readonly tone = input<NonNullable<StatVariants['tone']>>('default');
+  readonly class = input<ClassValue>('');
+
+  protected readonly classes = computed(() =>
+    mergeClasses(statVariants({ tone: this.tone() }), this.class()),
+  );
 }

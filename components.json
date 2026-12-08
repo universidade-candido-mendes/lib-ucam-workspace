@@ -1,0 +1,20 @@
+{
+  "$schema": "https://zardui.com/schema.json",
+  "style": "css",
+  "icons": "lucide",
+  "rtl": false,
+  "projectType": "angular-library",
+  "appConfigFile": "",
+  "packageManager": "npm",
+  "tailwind": {
+    "css": "projects/ucam-design-system/src/lib/styles/ucam.css",
+    "baseColor": "neutral"
+  },
+  "baseUrl": "projects/ucam-design-system/src/lib",
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/utils",
+    "core": "@/core",
+    "services": "@/services"
+  }
+}

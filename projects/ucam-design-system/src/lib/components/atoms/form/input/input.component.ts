@@ -3,6 +3,8 @@ import { Component, ElementRef, EmbeddedViewRef, forwardRef, HostBinding, OnInit
 import { AbstractControl, ControlValueAccessor, FormsModule, NG_VALIDATORS, NG_VALUE_ACCESSOR, ReactiveFormsModule, ValidationErrors, Validator } from '@angular/forms';
 import { UcamOption } from '../../../../../public-api';
 import { unmaskValue, valueToFormat } from '../../../../directives/form/mask';
+import { mergeClasses } from '../../../../utils/merge-classes';
+import { inputVariants } from './input.variants';
 
 @Component({
     selector: 'ucam-input',
@@ -12,7 +14,6 @@ import { unmaskValue, valueToFormat } from '../../../../directives/form/mask';
         ScrollingModule
     ],
     templateUrl: './input.component.html',
-    styleUrl: './input.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
         {
@@ -45,6 +46,17 @@ export class UcamInputComponent implements OnInit, Validator, ControlValueAccess
   mask = input<string>();
 
   datalist = input<UcamOption[]>([]);
+
+  protected readonly inputClasses = computed(() =>
+    mergeClasses(inputVariants({ hasIcon: Boolean(this.icon()) }), this.className()),
+  );
+
+  protected readonly labelClasses = computed(() =>
+    mergeClasses(
+      'mb-1.5 block text-sm font-medium leading-none text-foreground',
+      this.label_class(),
+    ),
+  );
 
   @ViewChild('dropdown', { static: true }) dropdown!: TemplateRef<any>;
   @ViewChild('input', { static: true }) inputRef!: ElementRef<HTMLInputElement>;

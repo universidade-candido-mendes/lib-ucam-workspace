@@ -1,36 +1,193 @@
-import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
-import { 
-  TableComponent, 
-  StatComponent, 
-  CardComponent, 
-  DescriptionListComponent, 
-  UcamDescriptionItem,
-  PageComponent,
-  NavbarComponent,
-  SidemenuComponent
-} from 'ucam-design-system';
+import { Component, computed, inject, signal } from '@angular/core';
+import {
+  AccordionComponent,
+  AccordionItemComponent,
+  AlertComponent,
+  BadgeComponent,
+  ButtonComponent,
+  CardComponent,
+  CheckboxComponent,
+  DescriptionListComponent,
+  DialogComponent,
+  StatComponent,
+  SwitchComponent,
+  TabComponent,
+  TableComponent,
+  TabsComponent,
+  ToasterComponent,
+  ToastService,
+  TooltipDirective,
+  type UcamDescriptionItem,
+} from '../../../ucam-design-system/src/public-api';
+
+interface DocItem {
+  id: string;
+  name: string;
+  category: 'Atoms' | 'Molecules';
+  description: string;
+  code: string;
+}
 
 @Component({
   selector: 'app-root',
   imports: [
-    TableComponent,
-    StatComponent,
+    ButtonComponent,
+    BadgeComponent,
+    AlertComponent,
     CardComponent,
+    StatComponent,
     DescriptionListComponent,
-    PageComponent,
-    NavbarComponent,
-    SidemenuComponent
+    TableComponent,
+    CheckboxComponent,
+    SwitchComponent,
+    TooltipDirective,
+    TabsComponent,
+    TabComponent,
+    AccordionComponent,
+    AccordionItemComponent,
+    DialogComponent,
+    ToasterComponent,
   ],
   templateUrl: './app.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrl: './app.scss'
 })
 export class App {
-  title = signal('ucam-docs');
-  
-  docItems: UcamDescriptionItem[] = [
-    { label: 'Biblioteca', value: 'ucam-design-system' },
-    { label: 'Versão', value: '1.0.0' },
-    { label: 'Autor', value: 'Universidade Cândido Mendes', wide: true }
+  readonly darkMode = signal(false);
+  readonly selectedId = signal<string>('button');
+  readonly copied = signal(false);
+  readonly checkboxDemo = signal(true);
+  readonly switchDemo = signal(false);
+  readonly dialogOpen = signal(false);
+  readonly activeTab = signal('visao');
+  private readonly toastService = inject(ToastService);
+
+  readonly docs: DocItem[] = [
+    {
+      id: 'button',
+      name: 'Button',
+      category: 'Atoms',
+      description: 'Botão com variantes tipadas via CVA, tamanhos e estado de carregamento.',
+      code: `<ucam-button variant="primary">Primary</ucam-button>\n<ucam-button variant="secondary">Secondary</ucam-button>\n<ucam-button variant="outline">Outline</ucam-button>\n<ucam-button variant="ghost">Ghost</ucam-button>\n<ucam-button variant="danger">Danger</ucam-button>`,
+    },
+    {
+      id: 'badge',
+      name: 'Badge',
+      category: 'Atoms',
+      description: 'Indicador compacto de status ou categoria com tons semânticos.',
+      code: `<ucam-badge tone="neutral">Neutral</ucam-badge>\n<ucam-badge tone="info">Info</ucam-badge>\n<ucam-badge tone="success">Success</ucam-badge>\n<ucam-badge tone="warning">Warning</ucam-badge>\n<ucam-badge tone="danger">Danger</ucam-badge>`,
+    },
+    {
+      id: 'alert',
+      name: 'Alert',
+      category: 'Atoms',
+      description: 'Mensagem de feedback contextual com suporte a título e fechamento.',
+      code: `<ucam-alert tone="info" title="Informação">\n  Componente padronizado no modelo ZardUI.\n</ucam-alert>`,
+    },
+    {
+      id: 'card',
+      name: 'Card',
+      category: 'Molecules',
+      description: 'Contêiner flexível com elevação, espaçamento e suporte a ação.',
+      code: `<ucam-card titulo="Título do Card" apoio="Descrição de apoio">\n  Conteúdo interno do card.\n</ucam-card>`,
+    },
+    {
+      id: 'stat',
+      name: 'Stat',
+      category: 'Molecules',
+      description: 'Exibição de métrica com rótulo, valor e metadado opcional.',
+      code: `<ucam-stat label="Alunos ativos" value="12.480" meta="+4,2% este mês" tone="success" />`,
+    },
+    {
+      id: 'description-list',
+      name: 'Description List',
+      category: 'Molecules',
+      description: 'Lista de pares rótulo/valor responsiva em 1, 2 ou 3 colunas.',
+      code: `<ucam-description-list [items]="items" [columns]="2" />`,
+    },
+    {
+      id: 'table',
+      name: 'Table',
+      category: 'Molecules',
+      description: 'Tabela acessível com suporte a modo compacto e linhas alternadas.',
+      code: `<ucam-table [striped]="true" caption="Disciplinas">\n  <thead><tr><th>Código</th><th>Nome</th></tr></thead>\n  <tbody><tr><td>ADS101</td><td>Algoritmos</td></tr></tbody>\n</ucam-table>`,
+    },
+    {
+      id: 'checkbox',
+      name: 'Checkbox',
+      category: 'Atoms',
+      description: 'Caixa de seleção acessível com binding reativo via model().',
+      code: `<ucam-checkbox [(checked)]="aceito" label="Aceito os termos" />`,
+    },
+    {
+      id: 'switch',
+      name: 'Switch',
+      category: 'Atoms',
+      description: 'Interruptor booleano com transição suave e suporte a disabled.',
+      code: `<ucam-switch [(checked)]="ativo" label="Notificações" />`,
+    },
+    {
+      id: 'tooltip',
+      name: 'Tooltip',
+      category: 'Atoms',
+      description: 'Dica flutuante posicionada automaticamente via diretiva.',
+      code: `<ucam-button ucamTooltip="Salvar alterações">Salvar</ucam-button>`,
+    },
+    {
+      id: 'tabs',
+      name: 'Tabs',
+      category: 'Molecules',
+      description: 'Navegação por abas com estado reativo via model().',
+      code: `<ucam-tabs [(activeTab)]="tab">\n  <ucam-tab id="a" label="Aba A" [active]="tab === 'a'">Conteúdo A</ucam-tab>\n</ucam-tabs>`,
+    },
+    {
+      id: 'accordion',
+      name: 'Accordion',
+      category: 'Molecules',
+      description: 'Painéis expansíveis com animação de seta e aria-expanded.',
+      code: `<ucam-accordion>\n  <ucam-accordion-item title="Pergunta">Resposta</ucam-accordion-item>\n</ucam-accordion>`,
+    },
+    {
+      id: 'dialog',
+      name: 'Dialog',
+      category: 'Molecules',
+      description: 'Modal acessível com backdrop e fechamento configurável.',
+      code: `<ucam-dialog [(open)]="aberto" title="Confirmar" description="Deseja continuar?">\n  <ucam-button (clicked)="aberto = false">Fechar</ucam-button>\n</ucam-dialog>`,
+    },
+    {
+      id: 'toast',
+      name: 'Toast',
+      category: 'Molecules',
+      description: 'Notificações flutuantes disparadas via ToastService.',
+      code: `toastService.show({ title: 'Salvo!', description: 'Dados atualizados.', tone: 'success' });`,
+    },
   ];
+
+  readonly descriptionItems: UcamDescriptionItem[] = [
+    { label: 'Instituição', value: 'Universidade Candido Mendes' },
+    { label: 'Arquitetura', value: 'Standalone + Signals + CVA' },
+    { label: 'Estilização', value: 'Tailwind CSS v4 + Tokens CSS', wide: true },
+  ];
+
+  readonly activeDoc = computed(
+    () => this.docs.find((d) => d.id === this.selectedId()) ?? this.docs[0],
+  );
+
+  toggleTheme(): void {
+    const next = !this.darkMode();
+    this.darkMode.set(next);
+    document.documentElement.classList.toggle('dark', next);
+  }
+
+  copyText(text: string): void {
+    navigator.clipboard?.writeText(text);
+    this.copied.set(true);
+    setTimeout(() => this.copied.set(false), 1500);
+  }
+
+  triggerToast(): void {
+    this.toastService.show({
+      title: 'Operação concluída',
+      description: 'Exemplo de notificação no padrão ZardUI.',
+      tone: 'success',
+    });
+  }
 }

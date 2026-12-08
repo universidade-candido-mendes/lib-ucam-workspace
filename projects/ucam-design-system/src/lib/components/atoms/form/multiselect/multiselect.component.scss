@@ -7,7 +7,7 @@
   width: auto;
   max-width: fit-content;
   @include ucam-typography-base;
-  color: var(--ucam-color-text-main);
+  color: var(--ucam-color-ink-primary);
 
   .ucam-multiselect-wrapper {
     width: auto;
@@ -42,7 +42,7 @@
       padding: 10px 10px 10px 12px;
 
       &.is-open {
-        border-color: var(--ucam-color-primary);
+        border-color: var(--ucam-color-brand-primary);
 
         .select-ucam-icon {
           transform: rotate(180deg);
@@ -63,7 +63,7 @@
     .select-ucam-icon {
       right: 10px;
       top: 35px;
-      fill: var(--ucam-color-text-muted);
+      fill: var(--ucam-color-ink-muted);
       transition: transform 0.1s;
     }
   }
@@ -79,7 +79,7 @@
     padding-top: 5px;
     box-shadow: var(--ucam-shadow-md);
     border-radius: var(--ucam-radius-sm);
-    background: var(--ucam-color-surface);
+    background: var(--ucam-color-surface-default);
     z-index: 2;
     pointer-events: all;
 
@@ -98,7 +98,7 @@
         width: 16px;
         height: 16px;
         appearance: none;
-        background: var(--ucam-color-surface);
+        background: var(--ucam-color-surface-default);
         outline: none;
         border-radius: 4px;
         box-shadow: var(--ucam-shadow-sm);
@@ -140,7 +140,7 @@
             &:before {
               content: '';
               position: absolute;
-              background-color: var(--ucam-color-secondary);
+              background-color: var(--ucam-color-brand-secondary);
               width: 10px;
               height: 15px;
               top: -2px;
@@ -153,7 +153,7 @@
         }
 
         &.checked, &.some, &:hover {
-          background: var(--ucam-color-secondary);
+          background: var(--ucam-color-brand-secondary);
           transition: .05s;
         }
       }
@@ -175,7 +175,7 @@
       box-sizing: border-box;
       min-width: 98%;
       max-height: 400px;
-      color: var(--ucam-color-text-muted);
+      color: var(--ucam-color-ink-muted);
 
       .ucam-select-option {
         cursor: pointer;
@@ -196,7 +196,7 @@
             width: 16px;
             height: 16px;
             appearance: none;
-            background: var(--ucam-color-surface);
+            background: var(--ucam-color-surface-default);
             outline: none;
             border-radius: 4px;
             box-shadow: var(--ucam-shadow-sm);
@@ -225,7 +225,7 @@
                 &:before {
                   content: '';
                   position: absolute;
-                  background-color: var(--ucam-color-secondary);
+                  background-color: var(--ucam-color-brand-secondary);
                   width: 10px;
                   height: 15px;
                   top: -2px;
@@ -238,7 +238,7 @@
             }
 
             &:checked, &:hover {
-              background: var(--ucam-color-secondary);
+              background: var(--ucam-color-brand-secondary);
               transition: .05s;
             }
           }
@@ -251,7 +251,7 @@
             outline: none;
             border-radius: 10px;
             box-shadow: var(--ucam-shadow-sm);
-            border: 2px solid var(--ucam-color-border);
+            border: 2px solid var(--ucam-color-border-default);
             transition: .5s;
             top: 3px;
             min-width: 20px;
@@ -265,7 +265,7 @@
                     top: 50%;
                     left: 50%;
                     transition: .5s;
-                    background-color: var(--ucam-color-surface);
+                    background-color: var(--ucam-color-surface-default);
                     border-radius: 5px;
                     transform: translate(-50%, -50%);
                 }
@@ -273,16 +273,16 @@
 
             &:not(:checked):hover {
                 &:before {
-                  background: var(--ucam-color-secondary);
+                  background: var(--ucam-color-brand-secondary);
                 }
             }
 
             &:checked {
-              background: var(--ucam-color-secondary);
-              border: 2px solid var(--ucam-color-secondary);
+              background: var(--ucam-color-brand-secondary);
+              border: 2px solid var(--ucam-color-brand-secondary);
 
               &:before {
-                  background-color: var(--ucam-color-surface);
+                  background-color: var(--ucam-color-surface-default);
               }
             }
         }
@@ -306,16 +306,16 @@
 
         &.valid:hover {
           .ucam-select-option-check {
-            background-color: var(--ucam-color-secondary);
-            border-color: var(--ucam-color-secondary);
+            background-color: var(--ucam-color-brand-secondary);
+            border-color: var(--ucam-color-brand-secondary);
           }
 
           .ucam-select-option-label {
-            color: var(--ucam-color-text-main);
+            color: var(--ucam-color-ink-primary);
           }
 
           .ucam-select-option-description {
-            color: var(--ucam-color-text-main);
+            color: var(--ucam-color-ink-primary);
             font-weight: 400;
           }
 

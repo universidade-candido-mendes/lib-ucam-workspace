@@ -24,23 +24,23 @@
       opacity: 1;
 
       .select-ucam-btn {
-        border-color: var(--ucam-color-disabled);
+        border-color: var(--ucam-color-surface-disabled);
       }
 
       .select-ucam-label, .select-ucam-class {
-        color: var(--ucam-color-disabled);
+        color: var(--ucam-color-surface-disabled);
       }
 
       .select-ucam-font-icon, .select-ucam-icon {
-        color: var(--ucam-color-disabled);
-        fill: var(--ucam-color-disabled);
+        color: var(--ucam-color-surface-disabled);
+        fill: var(--ucam-color-surface-disabled);
       }
     }
   }
 
   .select-ucam-btn {
-    background: var(--ucam-color-surface);
-    color: var(--ucam-color-text-main);
+    background: var(--ucam-color-surface-default);
+    color: var(--ucam-color-ink-primary);
   }
 
   .select-ucam-label {
@@ -69,15 +69,15 @@
     height: 40px;
 
     &:focus-visible {
-      border-color: var(--ucam-color-primary);
+      border-color: var(--ucam-color-brand-primary);
       outline: none;
 
       +.select-ucam-font-icon {
-        color: var(--ucam-color-primary);
+        color: var(--ucam-color-brand-primary);
       }
 
       + .select-ucam-icon {
-        fill: var(--ucam-color-primary);
+        fill: var(--ucam-color-brand-primary);
       }
     }
   }
@@ -95,7 +95,7 @@
     position: absolute;
     right: 16px;
     top: 13px;
-    color: var(--ucam-color-text-muted);
+    color: var(--ucam-color-ink-muted);
     font-size: 24px;
   }
 
@@ -103,14 +103,14 @@
     position: absolute;
     right: 10px;
     top: 35px;
-    fill: var(--ucam-color-text-muted);
+    fill: var(--ucam-color-ink-muted);
     transition: transform 0.1s;
   }
 
   .is-open {
     .select-ucam-btn {
       .select-ucam-class {
-        border-color: var(--ucam-color-primary);
+        border-color: var(--ucam-color-brand-primary);
         outline: none;
       }
     }
@@ -138,7 +138,7 @@
       padding-top: 5px;
       box-shadow: var(--ucam-shadow-md);
       border-radius: var(--ucam-radius-sm);
-      background: var(--ucam-color-surface);
+      background: var(--ucam-color-surface-default);
       z-index: 2;
     }
 
@@ -147,7 +147,7 @@
       height: 100%;
       width: 100%;
       border-radius: var(--ucam-radius-sm);
-      background: var(--ucam-color-surface);
+      background: var(--ucam-color-surface-default);
 
       ::ng-deep .cdk-virtual-scroll-content-wrapper {
         box-sizing: border-box;
@@ -155,7 +155,7 @@
         margin-left: 1%;
         top: 5px;
         @include ucam-typography-base;
-        color: var(--ucam-color-text-muted);
+        color: var(--ucam-color-ink-muted);
 
         .option {
           padding: 8px;
@@ -166,8 +166,8 @@
           gap: 10px;
 
           &:hover .option-radio:not(:checked) {
-            background: var(--ucam-color-secondary);
-            border-color: var(--ucam-color-secondary);
+            background: var(--ucam-color-brand-secondary);
+            border-color: var(--ucam-color-brand-secondary);
           }
 
           .option-radio {
@@ -178,7 +178,7 @@
             appearance: none;
             outline: none;
             border-radius: 10px;
-            border: 3px solid var(--ucam-color-border);
+            border: 3px solid var(--ucam-color-border-default);
             transition: .05s;
 
             &:hover, &:checked {
@@ -190,22 +190,22 @@
                     top: 50%;
                     left: 50%;
                     transition: .05s;
-                    background-color: var(--ucam-color-surface);
+                    background-color: var(--ucam-color-surface-default);
                     border-radius: 5px;
                     transform: translate(-50%, -50%);
                 }
             }
 
             &:not(:checked):hover {
-                background: var(--ucam-color-secondary);
+                background: var(--ucam-color-brand-secondary);
             }
 
             &:checked {
-              background: var(--ucam-color-secondary);
-              border: 2px solid var(--ucam-color-secondary);
+              background: var(--ucam-color-brand-secondary);
+              border: 2px solid var(--ucam-color-brand-secondary);
 
               &:before {
-                  background-color: var(--ucam-color-surface);
+                  background-color: var(--ucam-color-surface-default);
               }
             }
           }
@@ -232,11 +232,11 @@
 
           &.valid:hover {
             .option-label {
-              color: var(--ucam-color-text-main);
+              color: var(--ucam-color-ink-primary);
             }
 
             .option-description {
-              color: var(--ucam-color-text-main);
+              color: var(--ucam-color-ink-primary);
               font-weight: 400;
             }
 
@@ -259,16 +259,16 @@
 
       &::-webkit-scrollbar-track {
         border-radius: 16px;
-        background: var(--ucam-color-hover);
+        background: var(--ucam-color-surface-hover);
       }
 
       &::-webkit-scrollbar-thumb {
         border-radius: 16px;
-        background: var(--ucam-color-border-hover);
+        background: var(--ucam-color-border-strong);
       }
 
       &::-webkit-scrollbar-thumb:hover {
-        background: var(--ucam-color-primary);
+        background: var(--ucam-color-brand-primary);
       }
     }
   }
@@ -278,20 +278,20 @@
       .select-ucam-label,
       .select-ucam-class,
       .select-ucam-font-icon {
-        color: var(--ucam-color-error);
+        color: var(--ucam-color-status-danger);
       }
 
       .select-ucam-class {
-        border-color: var(--ucam-color-error);
+        border-color: var(--ucam-color-status-danger);
       }
     }
 
     &.ng-valid {
       .select-ucam-class {
-        border-color: var(--ucam-color-success);
+        border-color: var(--ucam-color-status-success);
 
         +.select-ucam-font-icon {
-          color: var(--ucam-color-success);
+          color: var(--ucam-color-status-success);
         }
       }
     }
@@ -299,10 +299,10 @@
 
   &.inline {
     .select-ucam-btn {
-      border: var(--ucam-border-width) solid var(--ucam-color-border-hover);
+      border: var(--ucam-border-width-thin) solid var(--ucam-color-border-strong);
       border-radius: var(--ucam-radius-sm);
       display: flex;
-      background-color: var(--ucam-color-surface);
+      background-color: var(--ucam-color-surface-default);
 
       .select-ucam-label {
         position: unset !important;

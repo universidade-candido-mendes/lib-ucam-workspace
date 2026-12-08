@@ -3,6 +3,8 @@ import { CommonModule } from "@angular/common";
 import { Component, forwardRef, ChangeDetectionStrategy, input, signal, computed, effect, ChangeDetectorRef } from "@angular/core";
 import { AbstractControl, ControlValueAccessor, FormControl, FormGroup, NG_VALIDATORS, NG_VALUE_ACCESSOR, ReactiveFormsModule, ValidationErrors, Validator } from "@angular/forms";
 import { UcamOption } from "../../../../ucam-design-system.model";
+import { mergeClasses } from "../../../../utils/merge-classes";
+import { multiselectTriggerVariants } from "./multiselect.variants";
 
 @Component({
     selector: 'ucam-multiselect',
@@ -12,7 +14,6 @@ import { UcamOption } from "../../../../ucam-design-system.model";
         OverlayModule
     ],
     templateUrl: './multiselect.component.html',
-    styleUrl: './multiselect.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
         {
@@ -45,6 +46,14 @@ export class MultiSelectComponent implements Validator, ControlValueAccessor {
   icon_class = input<string>();
 
   type = input<'select' | 'multiselect'>('select');
+
+  protected readonly wrapperClasses = computed(() =>
+    mergeClasses('relative w-full', this.wrapper_class()),
+  );
+
+  protected readonly triggerClasses = computed(() =>
+    mergeClasses(multiselectTriggerVariants(), this.className()),
+  );
 
   __selecione = new UcamOption({ label: "Selecione", valid: false });
 

@@ -3,6 +3,8 @@ import { OverlayModule } from '@angular/cdk/overlay';
 import { Component, ElementRef, forwardRef, HostBinding, OnInit, TemplateRef, ViewContainerRef, ChangeDetectionStrategy, input, signal, computed, ViewChild, ChangeDetectorRef } from '@angular/core';
 import { AbstractControl, ControlValueAccessor, FormsModule, NG_VALIDATORS, NG_VALUE_ACCESSOR, ReactiveFormsModule, ValidationErrors, Validator } from '@angular/forms';
 import { UcamOption } from '../../../../ucam-design-system.model';
+import { mergeClasses } from '../../../../utils/merge-classes';
+import { selectTriggerVariants } from './select.variants';
 
 @Component({
     selector: 'ucam-select',
@@ -13,7 +15,6 @@ import { UcamOption } from '../../../../ucam-design-system.model';
         OverlayModule
     ],
     templateUrl: './select.component.html',
-    styleUrl: './select.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
         {
@@ -45,6 +46,18 @@ export class UcamSelectComponent implements OnInit, Validator, ControlValueAcces
   icon = input<string>();
   icon_type = input<string>("fa-regular");
   icon_class = input<string>();
+
+  protected readonly wrapperClasses = computed(() =>
+    mergeClasses('relative w-full', this.wrapper_class()),
+  );
+
+  protected readonly labelClasses = computed(() =>
+    mergeClasses('mb-1.5 block text-sm font-medium leading-none text-foreground', this.label_class()),
+  );
+
+  protected readonly triggerClasses = computed(() =>
+    mergeClasses(selectTriggerVariants(), 'pr-9 cursor-pointer', this.className()),
+  );
 
   private __selecione = new UcamOption({ label: "Selecione", valid: false })
 

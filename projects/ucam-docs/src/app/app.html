@@ -1,60 +1,166 @@
-<ucam-page>
-  <header>
-    <div style="padding: 10px 20px; font-weight: bold;">Docs Workspace</div>
-  </header>
-  
-  <div class="ucam-content--larga" style="padding: 2rem;">
-    <h1>UCAM Design System</h1>
-    <p class="ucam-descricao__valor">Catálogo de Componentes Interativos</p>
-
-    <section class="ucam-section" style="margin-top: 2rem;">
-      <h2 class="ucam-section__title">Estatísticas (ucam-stat)</h2>
-      <div class="ucam-cluster ucam-cluster--md">
-        <ucam-stat label="Alunos Ativos" value="1.240" tone="default"></ucam-stat>
-        <ucam-stat label="Matrículas" value="89%" tone="success"></ucam-stat>
-        <ucam-stat label="Inadimplência" value="12%" tone="danger" meta="Acima da média"></ucam-stat>
+<div class="min-h-screen bg-background text-foreground">
+  <header class="sticky top-0 z-10 border-b border-border bg-background/95 backdrop-blur">
+    <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
+      <div class="flex items-center gap-3">
+        <span class="text-base font-bold tracking-tight">UCAM UI</span>
+        <ucam-badge tone="neutral" size="sm">ZardUI Pattern</ucam-badge>
       </div>
-    </section>
+      <ucam-button variant="outline" size="sm" (clicked)="toggleTheme()">
+        {{ darkMode() ? 'Tema Claro' : 'Tema Escuro' }}
+      </ucam-button>
+    </div>
+  </header>
 
-    <section class="ucam-section" style="margin-top: 2rem;">
-      <h2 class="ucam-section__title">Listas de Descrição (ucam-description-list)</h2>
-      <ucam-card>
-        <div style="padding: 1rem;">
-          <ucam-description-list [items]="docItems"></ucam-description-list>
+  <div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-8 md:grid-cols-[220px_1fr]">
+    <aside class="flex flex-col gap-6">
+      @for (cat of ['Atoms', 'Molecules']; track cat) {
+        <div>
+          <h4 class="mb-2 px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            {{ cat }}
+          </h4>
+          <nav class="flex flex-col gap-1">
+            @for (item of docs; track item.id) {
+              @if (item.category === cat) {
+                <button
+                  type="button"
+                  class="rounded-md px-2 py-1.5 text-left text-sm transition-colors hover:bg-accent hover:text-accent-foreground cursor-pointer"
+                  [class.bg-accent]="selectedId() === item.id"
+                  [class.font-medium]="selectedId() === item.id"
+                  (click)="selectedId.set(item.id)"
+                >
+                  {{ item.name }}
+                </button>
+              }
+            }
+          </nav>
         </div>
-      </ucam-card>
-    </section>
+      }
+    </aside>
 
-    <section class="ucam-section" style="margin-top: 2rem;">
-      <h2 class="ucam-section__title">Tabelas Genéricas (ucam-table)</h2>
-      <ucam-card>
-        <ucam-table [compact]="true">
-          <thead>
-            <tr>
-              <th class="ucam-table__coluna">Componente</th>
-              <th class="ucam-table__coluna">Tipo</th>
-              <th class="ucam-table__coluna">Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>ucam-stat</td>
-              <td>Atom</td>
-              <td><span class="ucam-stat--success">Finalizado</span></td>
-            </tr>
-            <tr>
-              <td>ucam-table</td>
-              <td>Atom</td>
-              <td><span class="ucam-stat--success">Finalizado</span></td>
-            </tr>
-            <tr>
-              <td>ucam-card</td>
-              <td>Atom</td>
-              <td><span class="ucam-stat--success">Finalizado</span></td>
-            </tr>
-          </tbody>
-        </ucam-table>
-      </ucam-card>
-    </section>
+    <main class="flex flex-col gap-6">
+      <div>
+        <h1 class="text-3xl font-bold tracking-tight">{{ activeDoc().name }}</h1>
+        <p class="mt-1 text-muted-foreground">{{ activeDoc().description }}</p>
+      </div>
+
+      <div class="flex items-center justify-between rounded-md border border-border bg-muted/50 px-3 py-2 font-mono text-xs">
+        <span>npx ucam add {{ activeDoc().id }}</span>
+        <ucam-button variant="ghost" size="sm" (clicked)="copyText('npx ucam add ' + activeDoc().id)">
+          {{ copied() ? 'Copiado!' : 'Copiar' }}
+        </ucam-button>
+      </div>
+
+      <section class="rounded-lg border border-border bg-card p-6">
+        <h2 class="mb-4 text-sm font-semibold text-muted-foreground">Preview</h2>
+        @switch (activeDoc().id) {
+          @case ('button') {
+            <div class="flex flex-wrap gap-2">
+              <ucam-button variant="primary">Primary</ucam-button>
+              <ucam-button variant="secondary">Secondary</ucam-button>
+              <ucam-button variant="outline">Outline</ucam-button>
+              <ucam-button variant="ghost">Ghost</ucam-button>
+              <ucam-button variant="danger">Danger</ucam-button>
+            </div>
+          }
+          @case ('badge') {
+            <div class="flex flex-wrap gap-2">
+              <ucam-badge tone="neutral">Neutral</ucam-badge>
+              <ucam-badge tone="info">Info</ucam-badge>
+              <ucam-badge tone="success">Success</ucam-badge>
+              <ucam-badge tone="warning">Warning</ucam-badge>
+              <ucam-badge tone="danger">Danger</ucam-badge>
+            </div>
+          }
+          @case ('alert') {
+            <ucam-alert tone="info" title="Informação">
+              Componente padronizado no modelo ZardUI.
+            </ucam-alert>
+          }
+          @case ('card') {
+            <ucam-card titulo="Título do Card" apoio="Descrição de apoio">
+              Conteúdo interno do card.
+            </ucam-card>
+          }
+          @case ('stat') {
+            <ucam-stat label="Alunos ativos" value="12.480" meta="+4,2% este mês" tone="success" />
+          }
+          @case ('description-list') {
+            <ucam-description-list [items]="descriptionItems" [columns]="2" />
+          }
+          @case ('table') {
+            <ucam-table [striped]="true" caption="Disciplinas">
+              <thead class="border-b border-border bg-muted/50 text-left">
+                <tr>
+                  <th>Código</th>
+                  <th>Nome</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-border">
+                  <td>ADS101</td>
+                  <td>Algoritmos</td>
+                </tr>
+                <tr>
+                  <td>ADS102</td>
+                  <td>Estruturas de Dados</td>
+                </tr>
+              </tbody>
+            </ucam-table>
+          }
+          @case ('checkbox') {
+            <ucam-checkbox [(checked)]="checkboxDemo" label="Aceito os termos de uso" />
+          }
+          @case ('switch') {
+            <ucam-switch [(checked)]="switchDemo" label="Receber notificações" />
+          }
+          @case ('tooltip') {
+            <ucam-button ucamTooltip="Dica exibida ao passar o mouse">Passe o mouse</ucam-button>
+          }
+          @case ('tabs') {
+            <ucam-tabs [(activeTab)]="activeTab">
+              <ucam-tab id="visao" label="Visão Geral" [active]="activeTab() === 'visao'">
+                Conteúdo da aba Visão Geral.
+              </ucam-tab>
+              <ucam-tab id="codigo" label="Detalhes" [active]="activeTab() === 'codigo'">
+                Conteúdo da aba Detalhes.
+              </ucam-tab>
+            </ucam-tabs>
+          }
+          @case ('accordion') {
+            <ucam-accordion>
+              <ucam-accordion-item title="O que é o UCAM UI?">
+                Design System padronizado com Tailwind CSS, CVA e Signals.
+              </ucam-accordion-item>
+              <ucam-accordion-item title="Como instalar?">
+                Use npx ucam add &lt;componente&gt;.
+              </ucam-accordion-item>
+            </ucam-accordion>
+          }
+          @case ('dialog') {
+            <ucam-button (clicked)="dialogOpen.set(true)">Abrir Dialog</ucam-button>
+            <ucam-dialog [(open)]="dialogOpen" title="Confirmar ação" description="Exemplo de modal no padrão ZardUI.">
+              <div class="flex justify-end gap-2">
+                <ucam-button variant="outline" (clicked)="dialogOpen.set(false)">Cancelar</ucam-button>
+                <ucam-button (clicked)="dialogOpen.set(false)">Confirmar</ucam-button>
+              </div>
+            </ucam-dialog>
+          }
+          @case ('toast') {
+            <ucam-button (clicked)="triggerToast()">Disparar Toast</ucam-button>
+          }
+        }
+      </section>
+
+      <section class="rounded-lg border border-border bg-muted/40 p-4">
+        <div class="mb-2 flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Código</span>
+          <ucam-button variant="ghost" size="sm" (clicked)="copyText(activeDoc().code)">
+            Copiar código
+          </ucam-button>
+        </div>
+        <pre class="overflow-x-auto text-xs font-mono"><code>{{ activeDoc().code }}</code></pre>
+      </section>
+    </main>
   </div>
-</ucam-page>
+  <ucam-toaster />
+</div>

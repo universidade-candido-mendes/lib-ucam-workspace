@@ -1,12 +1,13 @@
 @if (label()) {
   <label
     [for]="'input-' + id()"
-  class="input-ucam-label {{ label_class() }}">{{ label() }}</label>
+    [class]="labelClasses()"
+  >{{ label() }}</label>
 }
 
-<div class="input-ucam-container">
+<div class="relative flex items-center">
   @if (icon()) {
-    <i class="material-icons {{icon()}}"></i>
+    <i class="material-icons pointer-events-none absolute left-3 text-base text-muted-foreground {{ icon() }}"></i>
   }
   <input
     #input
@@ -14,18 +15,15 @@
     [type]="'text'"
     [value]="__innervalue"
     [disabled]="__disabled"
-    class="input-ucam {{ className() }}"
+    [placeholder]="placeholder()"
+    [class]="inputClasses()"
     (input)="onInputChange()">
 </div>
 
-<div style="position: relative;">
+<div class="relative">
   @if (!optional() && hasError('required')) {
-    <span style="position: absolute;">
-      <small>
-        <strong>
-          Campo obrigatório
-        </strong>
-      </small>
+    <span class="absolute mt-1 text-xs font-medium text-destructive">
+      Campo obrigatório
     </span>
   }
 </div>

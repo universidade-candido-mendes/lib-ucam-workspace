@@ -1,5 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, ChangeDetectionStrategy, inject, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, computed, inject, input, signal } from '@angular/core';
+import { type ClassValue } from 'clsx';
+import { mergeClasses } from '../../../utils/merge-classes';
 import { RouterModule } from '@angular/router';
 import { MenuConfig } from '../../../ucam-design-system.model';
 import { UcamDesignSystemService } from '../../../ucam-design-system.service';
@@ -16,6 +18,9 @@ import { UcamDesignSystemService } from '../../../ucam-design-system.service';
 })
 export class SidemenuComponent {
   private dsService = inject(UcamDesignSystemService);
+
+  readonly class = input<ClassValue>('');
+  protected readonly hostClasses = computed(() => mergeClasses('block', this.class()));
 
   routes = signal<MenuConfig | undefined>(undefined);
   openState = signal<Record<string, boolean>>({});

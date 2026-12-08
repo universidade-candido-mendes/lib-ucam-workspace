@@ -7,7 +7,7 @@
   width: auto;
   max-width: fit-content;
   @include ucam-typography-base;
-  color: var(--ucam-color-text-main);
+  color: var(--ucam-color-ink-primary);
 
   .ucam-calendar-wrapper-container {
     width: auto;
@@ -67,7 +67,7 @@
     width: min-content;
     padding: 10px;
     position: absolute;
-    background-color: var(--ucam-color-surface);
+    background-color: var(--ucam-color-surface-default);
     z-index: 2;
     box-shadow: var(--ucam-shadow-md);
     min-height: 190px;
@@ -80,7 +80,7 @@
       cursor: pointer;
 
       &:hover {
-        background-color: var(--ucam-color-hover);
+        background-color: var(--ucam-color-surface-hover);
         border-radius: var(--ucam-radius-sm);
       }
     }
@@ -97,7 +97,7 @@
       display: flex;
       justify-content: space-between;
       border-radius: var(--ucam-radius-sm);
-      background-color: var(--ucam-color-hover);
+      background-color: var(--ucam-color-surface-hover);
       padding: 6px;
       @include ucam-typography-base;
       font-weight: 500;
@@ -121,28 +121,28 @@
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        background-color: var(--ucam-color-surface);
+        background-color: var(--ucam-color-surface-default);
         border-radius: 6px;
       }
     }
 
     .day {
       text-align: center;
-      color: var(--ucam-color-text-main);
+      color: var(--ucam-color-ink-primary);
     }
 
     .other-month {
-      color: var(--ucam-color-disabled);
+      color: var(--ucam-color-surface-disabled);
     }
 
     .today {
-      background-color: var(--ucam-color-border) !important;
+      background-color: var(--ucam-color-border-default) !important;
       border-radius: var(--ucam-radius-sm);
     }
 
     .selected {
-      background-color: var(--ucam-color-secondary) !important;
-      color: var(--ucam-color-text-on-primary) !important;
+      background-color: var(--ucam-color-brand-secondary) !important;
+      color: var(--ucam-color-ink-on-brand) !important;
       border-radius: var(--ucam-radius-sm);
     }
 
@@ -167,7 +167,7 @@
         @include ucam-typography-base;
         font-weight: 500;
         text-align: center;
-        color: var(--ucam-color-text-muted);
+        color: var(--ucam-color-ink-muted);
       }
 
       td {
@@ -186,7 +186,7 @@
           height: 100px;
           vertical-align: super;
           padding: 10px;
-          border: var(--ucam-border-width) solid var(--ucam-color-border);
+          border: var(--ucam-border-width-thin) solid var(--ucam-color-border-default);
 
           &.selected:hover {
             position: absolute;
@@ -197,8 +197,8 @@
           }
 
           &.other-month {
-            color: var(--ucam-color-disabled);
-            background-color: var(--ucam-color-hover);
+            color: var(--ucam-color-surface-disabled);
+            background-color: var(--ucam-color-surface-hover);
           }
         }
       }
